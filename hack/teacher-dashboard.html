@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Adaptive Learning</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <h2>👨‍🏫 Teacher Portal</h2>
+            <div class="user-info">
+                <div class="avatar">T</div>
+                <p class="teacher-name" id="teacherName">Teacher</p>
+            </div>
+            <ul>
+                <li><a href="#" class="active" data-section="upload">📤 Upload Material</a></li>
+                <li><a href="#" data-section="materials">📚 My Materials</a></li>
+                <li><a href="#" data-section="students">👥 Student Progress</a></li>
+                <li><a href="#" data-section="analytics">📊 Analytics</a></li>
+            </ul>
+            <button class="btn btn-back" onclick="API.logout()" style="width:100%;margin-top:auto;">🚪 Logout</button>
+        </nav>
+
+        <main class="dashboard-main">
+            <!-- Upload Material Section -->
+            <section id="upload-section" class="dashboard-section active">
+                <h1>Upload Study Material</h1>
+                <div class="upload-container">
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label for="materialTitle" style="display:block;margin-bottom:6px;font-weight:600;">Material
+                            Title *</label>
+                        <input type="text" id="materialTitle" placeholder="Enter material title"
+                            style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;font-size:15px;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label for="materialSubject"
+                            style="display:block;margin-bottom:6px;font-weight:600;">Subject</label>
+                        <input type="text" id="materialSubject" placeholder="e.g. Math, Science (optional)"
+                            style="width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;font-size:15px;">
+                    </div>
+                    <div class="upload-box" id="uploadBox">
+                        <div class="upload-icon">📄</div>
+                        <h3>Drag & Drop PDF Here</h3>
+                        <p>or</p>
+                        <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+                        <button class="btn btn-primary" onclick="document.getElementById('pdfInput').click()">
+                            Choose PDF File
+                        </button>
+                        <p class="upload-info">Supported format: PDF (Max 10MB)</p>
+                    </div>
+
+                    <div id="uploadStatus" class="upload-status" style="display: none;">
+                        <h3>Processing...</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p id="statusText">Uploading file...</p>
+                    </div>
+
+                    <div id="uploadSuccess" class="upload-success" style="display: none;">
+                        <div class="success-icon">✓</div>
+                        <h3>Material Uploaded Successfully!</h3>
+                        <p>AI has generated three explanation modes</p>
+                        <div class="generated-info">
+                            <div class="info-item">
+                                <span class="label">Simple Mode:</span>
+                                <span class="value">✓ Generated</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Standard Mode:</span>
+                                <span class="value">✓ Generated</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Advanced Mode:</span>
+                                <span class="value">✓ Generated</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Quiz Questions:</span>
+                                <span class="value">✓ 5 Generated</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="viewMaterials()">View Material</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Materials Section -->
+            <section id="materials-section" class="dashboard-section">
+                <h1>My Study Materials</h1>
+                <div class="materials-grid" id="materialsGrid">
+                    <!-- Materials will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Student Progress Section -->
+            <section id="students-section" class="dashboard-section">
+                <h1>Student Progress</h1>
+                <div class="students-table">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Current Mode</th>
+                                <th>Materials Completed</th>
+                                <th>Avg. Quiz Score</th>
+                                <th>Last Active</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Student data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="dashboard-section">
+                <h1>Learning Analytics</h1>
+                <div class="analytics-grid">
+                    <div class="stat-card">
+                        <h3>Total Students</h3>
+                        <div class="stat-number" id="totalStudents">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Materials Uploaded</h3>
+                        <div class="stat-number" id="totalMaterials">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Engagement</h3>
+                        <div class="stat-number" id="avgEngagement">0%</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Success Rate</h3>
+                        <div class="stat-number" id="successRate">0%</div>
+                    </div>
+                </div>
+
+                <div class="mode-distribution">
+                    <h2>Learning Mode Distribution</h2>
+                    <div class="distribution-chart">
+                        <div class="bar-item">
+                            <div class="bar-label">Simple Mode</div>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 30%; background: #ff6b6b;">30%</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Standard Mode</div>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 50%; background: #4ecdc4;">50%</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Advanced Mode</div>
+                            <div class="bar-container">
+                                <div class="bar" style="width: 20%; background: #95e1d3;">20%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        // Auth guard - redirect if not logged in as teacher
+        if (!requireRole('teacher')) { /* redirects */ }
+        // Show teacher name
+        const user = API.getUser();
+        if (user) document.getElementById('teacherName').textContent = user.name;
+    </script>
+    <script src="teacher.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learning Explanation System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Adaptive Learning Explanation System</h1>
+            <p class="tagline">Personalized Learning for Every Student</p>
+        </header>
+
+        <main class="landing-main">
+            <section class="hero">
+                <h2>Transform Classroom Learning with AI-Powered Adaptation</h2>
+                <p>One concept, three explanation levels. Every student learns at their own pace.</p>
+
+                <div class="feature-cards">
+                    <div class="card">
+                        <div class="icon">📚</div>
+                        <h3>Simple Mode</h3>
+                        <p>Easy language, step-by-step explanations, basic examples</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">📖</div>
+                        <h3>Standard Mode</h3>
+                        <p>Regular classroom-level explanations</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">🔬</div>
+                        <h3>Advanced Mode</h3>
+                        <p>Deep explanations, real-world applications, higher-level thinking</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="user-selection">
+                <h2>Get Started</h2>
+                <div class="user-cards">
+                    <div class="user-card" onclick="location.href='login.html'">
+                        <div class="user-icon">👨‍🏫</div>
+                        <h3>Teacher Portal</h3>
+                        <p>Upload materials, manage quizzes, track student progress</p>
+                        <button class="btn btn-primary">Enter as Teacher</button>
+                    </div>
+                    <div class="user-card" onclick="location.href='login.html'">
+                        <div class="user-icon">👨‍🎓</div>
+                        <h3>Student Portal</h3>
+                        <p>Access adaptive content, take quizzes, choose your learning mode</p>
+                        <button class="btn btn-secondary">Enter as Student</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="how-it-works">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <h4>Teacher Uploads Content</h4>
+                        <p>Upload any PDF study material to the platform</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <h4>AI Generates 3 Modes</h4>
+                        <p>Content is automatically converted to Simple, Standard, and Advanced explanations</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <h4>Students Learn</h4>
+                        <p>Students start in Standard Mode and study the material</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <h4>Quiz Assessment</h4>
+                        <p>Students take a 5-question quiz to assess understanding</p>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">5</span>
+                        <h4>Smart Recommendations</h4>
+                        <p>System recommends the best learning mode based on performance</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Adaptive Learning System | Built for educational innovation</p>
+        </footer>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        // If already logged in, redirect to dashboard
+        if (API.isAuthenticated()) {
+            const user = API.getUser();
+            if (user.role === 'teacher') {
+                window.location.href = '/teacher-dashboard';
+            } else {
+                window.location.href = '/student-dashboard';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Adaptive Learning System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .login-container {
+            max-width: 450px;
+            margin: 100px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .toggle-form a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toggle-form a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c00;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #0a0;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>🎓 Adaptive Learning</h1>
+            <p id="form-title" style="font-size: 20px; font-weight: 600; color: #667eea;">Login to Your Account</p>
+        </div>
+
+        <div id="error-message" class="error-message"></div>
+        <div id="success-message" class="success-message"></div>
+
+        <form id="auth-form">
+            <div class="form-group" id="name-group" style="display: none;">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" required placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password * <span style="color: #999; font-weight: normal;">(min 6
+                        characters)</span></label>
+                <input type="password" id="password" required placeholder="Enter your password" minlength="6">
+            </div>
+
+            <div class="form-group" id="role-group" style="display: none;">
+                <label for="role">I am a *</label>
+                <select id="role">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="toggle-form">
+            <p id="toggle-text">Don't have an account? <a href="#" id="toggle-link">Register here</a></p>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script>
+        let isLoginMode = true;
+        const form = document.getElementById('auth-form');
+        const toggleLink = document.getElementById('toggle-link');
+        const toggleText = document.getElementById('toggle-text');
+        const formTitle = document.getElementById('form-title');
+        const nameGroup = document.getElementById('name-group');
+        const roleGroup = document.getElementById('role-group');
+        const submitBtn = form.querySelector('.btn-login');
+        const nameInput = document.getElementById('name');
+
+        function toggleMode(e) {
+            e.preventDefault();
+            isLoginMode = !isLoginMode;
+
+            if (isLoginMode) {
+                // Switch to Login
+                formTitle.textContent = 'Login to Your Account';
+                formTitle.style.color = '#667eea';
+                toggleText.innerHTML = "Don't have an account? <a href='#' id='toggle-link'>Register here</a>";
+                submitBtn.textContent = 'Login';
+                submitBtn.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                nameGroup.style.display = 'none';
+                roleGroup.style.display = 'none';
+                nameInput.required = false;
+            } else {
+                // Switch to Register
+                formTitle.textContent = 'Create New Account';
+                formTitle.style.color = '#10b981';
+                toggleText.innerHTML = 'Already have an account? <a href="#" id="toggle-link">Login here</a>';
+                submitBtn.textContent = 'Register';
+                submitBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                nameGroup.style.display = 'block';
+                roleGroup.style.display = 'block';
+                nameInput.required = true;
+            }
+
+            // Re-attach event listener to new link
+            document.getElementById('toggle-link').addEventListener('click', toggleMode);
+            hideMessages();
+        }
+
+        toggleLink.addEventListener('click', toggleMode);
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMessages();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const name = document.getElementById('name').value.trim();
+            const role = document.getElementById('role').value;
+
+            // Validation
+            if (!isLoginMode && !name) {
+                showError('Please enter your full name');
+                return;
+            }
+
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters');
+                return;
+            }
+
+            try {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Please wait...';
+
+                let response;
+                if (isLoginMode) {
+                    response = await API.login(email, password);
+                } else {
+                    response = await API.register(name, email, password, role);
+                }
+
+                if (response.success) {
+                    showSuccess(response.message);
+
+                    // Redirect based on role
+                    setTimeout(() => {
+                        if (response.user.role === 'teacher') {
+                            window.location.href = '/teacher-dashboard';
+                        } else {
+                            window.location.href = '/student-dashboard';
+                        }
+                    }, 1000);
+                } else {
+                    showError(response.message || 'Authentication failed');
+                }
+            } catch (err) {
+                showError(err.message || 'Something went wrong. Please try again.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = isLoginMode ? 'Login' : 'Register';
+            }
+        });
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('success-message');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+        }
+
+        function hideMessages() {
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('success-message').style.display = 'none';
+        }
+
+        // Check if already logged in
+        if (API.isAuthenticated()) {
+            const user = API.getUser();
+            if (user.role === 'teacher') {
+                window.location.href = '/teacher-dashboard';
+            } else {
+                window.location.href = '/student-dashboard';
+            }
+        }
+    </script>
+</body>
+
+</html>
